@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0f1a;
+  --foreground: #e8edf5;
+  --muted: #8b9cb8;
+  --card: #111827;
+  --card-border: #1e293b;
+  --accent: #c9a227;
+  --accent-dim: #9a7b1a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.prose-research h2 {
+  @apply mt-8 mb-3 text-lg font-semibold text-foreground;
+}
+.prose-research h3 {
+  @apply mt-6 mb-2 text-base font-semibold text-foreground/90;
+}
+.prose-research p {
+  @apply mb-4 leading-relaxed text-foreground/85;
+}
+.prose-research ul {
+  @apply mb-4 list-disc pl-6 text-foreground/85;
+}
+.prose-research li {
+  @apply mb-1;
+}
+.prose-research a {
+  @apply text-accent underline-offset-2 hover:underline;
+}
+.prose-research strong {
+  @apply font-semibold text-foreground;
+}

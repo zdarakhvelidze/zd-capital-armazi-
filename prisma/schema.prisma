@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rating {
+  STRONG_BUY
+  BUY
+  HOLD
+  SELL
+  STRONG_SELL
+}
+
+enum ReportStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model ResearchReport {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  ticker      String
+  companyName String
+  sector      String?
+  rating      Rating       @default(HOLD)
+  status      ReportStatus @default(DRAFT)
+  priceTarget Float?
+  currentPrice Float?
+  thesis      String
+  content     String       // Markdown body
+  summary     String?      // Short blurb for cards
+  tags        String       @default("") // comma-separated
+  publishedAt DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  newsItems   NewsItem[]
+  updates     ReportUpdate[]
+
+  @@index([ticker])
+  @@index([status])
+}
+
+model NewsItem {
+  id          String   @id @default(cuid())
+  externalId  String   @unique // Finnhub id or URL hash
+  ticker      String
+  headline    String
+  summary     String?
+  source      String?
+  url         String
+  imageUrl    String?
+  publishedAt DateTime
+  fetchedAt   DateTime @default(now())
+  sentiment   Float?   // -1 to 1 if available
+
+  reportId    String?
+  report      ResearchReport? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@index([ticker])
+  @@index([publishedAt])
+}
+
+model ReportUpdate {
+  id        String   @id @default(cuid())
+  reportId  String
+  report    ResearchReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  title     String
+  body      String   // Markdown — auto-generated or manual notes
+  source    String   @default("news") // news | manual | ai
+  createdAt DateTime @default(now())
+
+  @@index([reportId])
+}
